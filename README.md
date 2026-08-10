@@ -2,6 +2,16 @@
 
 ChaSteep is an iOS app for tea enthusiasts who want to brew tea (especially gongfu-style, multi-steep tea) with precision. It walks the user through selecting equipment and tea, setting brew parameters, running a steep timer, and logging tasting notes and flavor profiles afterward — plus a home screen widget showing streaks and recent sessions.
 
+## Features
+
+- **Guided or freeform brewing** — a "Recipe" mode with preset steep counts/durations, or a "Live" mode for manual start/stop timing
+- **Multi-steep timer** — tracks each individual steep in a gongfu session, not just one brew
+- **Tea Atlas** — browse tea origins by country/region
+- **Journal** — past brewing sessions with tasting notes and a flavor-profile rating (a radar/rose chart, `FlavorRoseChart.swift`)
+- **Community articles** — an in-app reading section for tea-related content
+- **Home screen widget** — streak and last-brewed tea, kept in sync via an App Group
+- **Local notifications** — alerts when a steep is ready, even if the app isn't in the foreground
+
 ## Tech stack
 
 - Swift, SwiftUI (`@Observable` view models, no external state libraries)
@@ -17,6 +27,11 @@ The steep timer needed to survive the app being backgrounded, locked, or killed 
 The other non-trivial piece is getting session data (current streak, last tea brewed) from the main app into the widget extension, which runs in a separate process and can't just read the app's in-memory state. `WidgetDataStore` writes a small `Codable` struct into a shared `UserDefaults` suite (`group.com.foverchenko.ChaSteep`) that both targets can read, so the widget reflects real data instead of a static placeholder.
 
 The app also supports two brewing modes — a guided "Recipe" mode with preset steep counts/durations, and a freeform "Live" mode where the user starts/stops steeps manually — sharing the same underlying session model and post-session flavor-logging flow.
+
+## Requirements
+
+- Xcode 15+
+- iOS 17+ (SwiftData requires it)
 
 ## Setup / run
 
