@@ -28,4 +28,4 @@ The app also supports two brewing modes — a guided "Recipe" mode with preset s
 
 ## Screenshots
 
-_Add 3-4 screenshots or a short screen recording here (Home, Brewing Flow / active timer, Journal, Widget). Simulator screenshots via `Cmd+S` work fine — no need for a real device._
+![Onboarding welcome screen](docs/screenshots/onboarding.png)
